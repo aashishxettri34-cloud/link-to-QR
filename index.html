@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make QR Code in 1 Sec</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library for Instant Client-Side QR Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-white antialiased">
+
+    <!-- Subtle Ambient Background Glow -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-brand-600/20 blur-[130px] rounded-full"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[300px] bg-emerald-500/10 blur-[120px] rounded-full"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/25">
+                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">
+                    Make QR Code <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-400">in 1 Sec</span>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-medium text-slate-400 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>100% Instant & Private</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        
+        <!-- Hero Intro -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+                Generate any QR code in <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-brand-400 to-emerald-400">1 second.</span>
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base">
+                Zero signups. Zero waiting. Pick one of the two options below and download your high-resolution QR code immediately.
+            </p>
+        </div>
+
+        <!-- Two-Column Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+            
+            <!-- Left Panel: The ONLY Two Options -->
+            <div class="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+                
+                <!-- Option Selector Tabs (Strictly 2 Options) -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-950 rounded-2xl border border-slate-800/90 mb-6" role="tablist">
+                    <button 
+                        id="tab-url" 
+                        type="button"
+                        onclick="switchMode('url')"
+                        class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-brand-600 text-white shadow-lg shadow-brand-600/25 cursor-pointer"
+                        aria-selected="true">
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                        <span>1. From any URL</span>
+                    </button>
+
+                    <button 
+                        id="tab-photo" 
+                        type="button"
+                        onclick="switchMode('photo')"
+                        class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-900 cursor-pointer"
+                        aria-selected="false">
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span>2. From any Photo</span>
+                    </button>
+                </div>
+
+                <!-- OPTION 1: FROM ANY URL -->
+                <div id="panel-url" class="space-y-5">
+                    <div>
+                        <label for="url-input" class="block text-sm font-semibold text-slate-200 mb-2">
+                            Paste or type any website link
+                        </label>
+                        <div class="relative flex items-center">
+                            <div class="absolute left-4 text-slate-500 pointer-events-none">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                                </svg>
+                            </div>
+                            <input 
+                                type="url" 
+                                id="url-input" 
+                                placeholder="https://example.com"
+                                value="https://google.com"
+                                autocomplete="off"
+                                spellcheck="false"
+                                class="w-full bg-slate-950 border border-slate-800 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-2xl pl-12 pr-24 py-4 text-white placeholder-slate-500 text-base outline-none transition-all font-mono"
+                            />
+                            <button 
+                                type="button"
+                                onclick="clearUrlInput()"
+                                id="clear-url-btn"
+                                class="absolute right-3 px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
+                                Clear
+                            </button>
+                        </div>
+                        <p class="mt-2.5 text-xs text-slate-400 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Updates live as you type. Works with websites, YouTube, Instagram, Google Maps, Wi-Fi links, and more.</span>
+                        </p>
+                    </div>
+
+                    <!-- Quick Sample URL Pills -->
+                    <div class="pt-2 border-t border-slate-800/80">
+                        <span class="block text-xs font-medium text-slate-400 mb-2.5">Quick test links:</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setSampleUrl('https://google.com')" class="px-3 py-1.5 text-xs rounded-xl bg-slate-950 border border-slate-800 hover:border-brand-500/50 text-slate-300 hover:text-white transition-all cursor-pointer">google.com</button>
+                            <button type="button" onclick="setSampleUrl('https://youtube.com')" class="px-3 py-1.5 text-xs rounded-xl bg-slate-950 border border-slate-800 hover:border-brand-500/50 text-slate-300 hover:text-white transition-all cursor-pointer">youtube.com</button>
+                            <button type="button" onclick="setSampleUrl('https://wikipedia.org')" class="px-3 py-1.5 text-xs rounded-xl bg-slate-950 border border-slate-800 hover:border-brand-500/50 text-slate-300 hover:text-white transition-all cursor-pointer">wikipedia.org</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OPTION 2: FROM ANY PHOTO -->
+                <div id="panel-photo" class="hidden space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-200 mb-2">
+                            Upload or drop any photo to encode into a QR code
+                        </label>
+
+                        <!-- Drag & Drop Zone -->
+                        <div 
+                            id="drop-zone"
+                            onclick="document.getElementById('photo-input').click()"
+                            class="group relative border-2 border-dashed border-slate-700 hover:border-brand-500 bg-slate-950/70 hover:bg-slate-950 rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer">
+                            <input 
+                                type="file" 
+                                id="photo-input" 
+                                accept="image/*" 
+                                class="hidden" 
+                                onchange="handlePhotoSelect(event)"
+                            />
+                            
+                            <div id="upload-prompt" class="space-y-3">
+                                <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-900 border border-slate-800 group-hover:border-brand-500/40 group-hover:scale-105 flex items-center justify-center text-brand-400 transition-all">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Click to choose a photo or drag & drop</p>
+                                    <p class="text-xs text-slate-400 mt-1">Supports JPG, PNG, WEBP, GIF — automatically compressed to fit QR capacity</p>
+                                </div>
+                            </div>
+
+                            <!-- Selected Photo Preview Bar -->
+                            <div id="photo-preview-box" class="hidden flex items-center justify-between gap-4 text-left bg-slate-900 border border-slate-800 p-3 rounded-xl">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img id="photo-thumb" src="https://placehold.co/80x80/1e293b/94a3b8?text=IMG" alt="Uploaded preview" class="w-14 h-14 rounded-lg object-cover border border-slate-700 shrink-0" />
+                                    <div class="min-w-0">
+                                        <p id="photo-name" class="text-sm font-semibold text-white truncate">photo.jpg</p>
+                                        <p id="photo-stats" class="text-xs text-emerald-400 font-mono mt-0.5">Encoded: 0 KB</p>
+                                    </div>
+                                </div>
+                                <button 
+                                    type="button"
+                                    onclick="event.stopPropagation(); document.getElementById('photo-input').click();"
+                                    class="px-3 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white rounded-xl transition-colors shrink-0 cursor-pointer">
+                                    Change
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Capacity Explanation & Status -->
+                    <div id="photo-status-banner" class="bg-slate-950/90 border border-slate-800/90 rounded-2xl p-3.5 flex items-start gap-3">
+                        <svg class="w-5 h-5 text-brand-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <div class="text-xs text-slate-300 leading-relaxed">
+                            <span class="font-semibold text-white">Auto-Fit QR Technology:</span> Standard QR codes hold up to ~2.9 KB of raw data. Any photo you upload is automatically resized and optimized in your browser into an embedded <code class="text-brand-300 font-mono">data:image</code> QR code so it scans directly without needing external cloud servers.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Panel: Instant QR Code Output & Download -->
+            <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl backdrop-blur-sm flex flex-col items-center text-center">
+                
+                <div class="w-full flex items-center justify-between mb-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live QR Preview</span>
+                    <span id="generation-badge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span id="gen-time">Ready in 0.01s</span>
+                    </span>
+                </div>
+
+                <!-- Crisp White QR Card Frame -->
+                <div class="relative w-full max-w-[280px] aspect-square bg-white rounded-2xl p-4 shadow-xl shadow-black/40 flex items-center justify-center mb-6 overflow-hidden">
+                    <!-- Target container for QRCode.js -->
+                    <div id="qrcode-container" class="w-full h-full flex items-center justify-center [&>img]:w-full [&>img]:h-full [&>img]:object-contain [&>canvas]:w-full [&>canvas]:h-full"></div>
+                    
+                    <!-- Empty State Overlay -->
+                    <div id="qr-empty-state" class="hidden absolute inset-0 bg-slate-100 flex flex-col items-center justify-center p-6 text-slate-500">
+                        <svg class="w-10 h-10 mb-2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                        </svg>
+                        <p id="empty-state-text" class="text-xs font-medium text-slate-600">Enter a URL or upload a photo to generate your QR code</p>
+                    </div>
+                </div>
+
+                <!-- Active Mode Indicator -->
+                <p id="qr-caption" class="text-xs text-slate-400 font-mono truncate max-w-full px-2 mb-5">
+                    https://google.com
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="w-full space-y-2.5">
+                    <button 
+                        id="download-btn"
+                        type="button"
+                        onclick="downloadQRCode()"
+                        class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-500 hover:from-brand-500 hover:to-indigo-400 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-40 disabled:pointer-events-none">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>Download PNG</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2">
+            <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-message">QR Code downloaded!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        <p>Make QR Code in 1 Sec • Client-side generation — your links and photos never leave your device.</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // Application State
+        let currentMode = 'url'; // 'url' or 'photo'
+        let currentUrlData = 'https://google.com';
+        let currentPhotoDataUrl = '';
+        let currentPhotoFilename = 'photo-qr';
+        let toastTimeout = null;
+
+        // DOM Elements
+        const tabUrl = document.getElementById('tab-url');
+        const tabPhoto = document.getElementById('tab-photo');
+        const panelUrl = document.getElementById('panel-url');
+        const panelPhoto = document.getElementById('panel-photo');
+        const urlInput = document.getElementById('url-input');
+        const qrContainer = document.getElementById('qrcode-container');
+        const qrEmptyState = document.getElementById('qr-empty-state');
+        const emptyStateText = document.getElementById('empty-state-text');
+        const qrCaption = document.getElementById('qr-caption');
+        const genTime = document.getElementById('gen-time');
+        const downloadBtn = document.getElementById('download-btn');
+        const dropZone = document.getElementById('drop-zone');
+
+        // Show subtle toast message instead of alert()
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastDot = document.getElementById('toast-dot');
+
+            toastMessage.textContent = message;
+            toastDot.className = isError ? 'w-2 h-2 rounded-full bg-rose-400' : 'w-2 h-2 rounded-full bg-emerald-400';
+
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        }
+
+        // Switch between Option 1 (URL) and Option 2 (Photo)
+        function switchMode(mode) {
+            currentMode = mode;
+
+            if (mode === 'url') {
+                // Active URL Tab styling
+                tabUrl.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-brand-600 text-white shadow-lg shadow-brand-600/25 cursor-pointer';
+                tabUrl.setAttribute('aria-selected', 'true');
+                tabPhoto.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-900 cursor-pointer';
+                tabPhoto.setAttribute('aria-selected', 'false');
+
+                panelUrl.classList.remove('hidden');
+                panelPhoto.classList.add('hidden');
+
+                renderQRCode(currentUrlData, currentUrlData || 'No URL entered');
+            } else {
+                // Active Photo Tab styling
+                tabPhoto.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 bg-brand-600 text-white shadow-lg shadow-brand-600/25 cursor-pointer';
+                tabPhoto.setAttribute('aria-selected', 'true');
+                tabUrl.className = 'flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-900 cursor-pointer';
+                tabUrl.setAttribute('aria-selected', 'false');
+
+                panelPhoto.classList.remove('hidden');
+                panelUrl.classList.add('hidden');
+
+                if (currentPhotoDataUrl) {
+                    renderQRCode(currentPhotoDataUrl, `Photo QR: ${currentPhotoFilename}`);
+                } else {
+                    renderQRCode('', 'Upload a photo to create its QR code');
+                }
+            }
+        }
+
+        // Core Instant QR Code Renderer
+        function renderQRCode(payload, captionText) {
+            const startTime = performance.now();
+            const cleanData = (payload || '').trim();
+
+            qrContainer.innerHTML = '';
+
+            if (!cleanData) {
+                qrEmptyState.classList.remove('hidden');
+                emptyStateText.textContent = currentMode === 'url'
+                    ? 'Type or paste any URL on the left'
+                    : 'Upload any photo on the left';
+                qrCaption.textContent = captionText || 'Waiting for input...';
+                downloadBtn.disabled = true;
+                genTime.textContent = 'Waiting';
+                return;
+            }
+
+            try {
+                // Use Lower error correction (L) for large Photo Data URLs to maximize byte capacity,
+                // and Medium (M) for crisp URLs.
+                const correctionLevel = currentMode === 'photo' ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M;
+
+                new QRCode(qrContainer, {
+                    text: cleanData,
+                    width: 512,
+                    height: 512,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: correctionLevel
+                });
+
+                qrEmptyState.classList.add('hidden');
+                qrCaption.textContent = captionText;
+                downloadBtn.disabled = false;
+
+                const elapsed = Math.max(0.01, ((performance.now() - startTime) / 1000)).toFixed(2);
+                genTime.textContent = `Done in ${elapsed}s`;
+            } catch (err) {
+                console.error('QR generation error:', err);
+                qrEmptyState.classList.remove('hidden');
+                emptyStateText.textContent = 'Data exceeded maximum QR code capacity.';
+                downloadBtn.disabled = true;
+                showToast('Image too complex for QR capacity. Try a simpler image.', true);
+            }
+        }
+
+        // Option 1: URL Input Listeners
+        urlInput.addEventListener('input', (e) => {
+            currentUrlData = e.target.value;
+            renderQRCode(currentUrlData, currentUrlData.trim() || 'Enter a URL');
+        });
+
+        function clearUrlInput() {
+            urlInput.value = '';
+            currentUrlData = '';
+            urlInput.focus();
+            renderQRCode('', 'Enter a URL');
+        }
+
+        function setSampleUrl(sample) {
+            urlInput.value = sample;
+            currentUrlData = sample;
+            renderQRCode(sample, sample);
+            showToast('Sample URL applied!');
+        }
+
+        // Option 2: Photo Upload & Auto-Compression into QR Capacity
+        // QR Code Version 40-L supports up to ~2,953 bytes (alphanumeric/binary).
+        // We iteratively scale & compress the photo on an HTML5 Canvas until its Base64 Data URL fits safely under 2,350 chars.
+        function handlePhotoSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            processPhotoFile(file);
+        }
+
+        function processPhotoFile(file) {
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select a valid image file (JPG, PNG, WEBP).', true);
+                return;
+            }
+
+            currentPhotoFilename = file.name.replace(/\.[^/.]+$/, '') || 'photo';
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    compressImageForQR(img, file.name);
+                };
+                img.onerror = function() {
+                    showToast('Could not read image file.', true);
+                };
+                img.src = e.target.result;
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function compressImageForQR(img, originalName) {
+            const MAX_QR_CHARS = 2300; // Safe ceiling for QRCode.js Level L without overflow
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Start with a compact thumbnail dimension that preserves recognizable visual details
+            let maxDim = 96;
+            let quality = 0.72;
+            let bestDataUrl = '';
+
+            // Iteratively reduce dimensions and JPEG/WebP quality until it fits inside a single QR code
+            while (maxDim >= 24) {
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > maxDim) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    }
+                } else {
+                    if (height > maxDim) {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+                }
+
+                canvas.width = Math.max(16, width);
+                canvas.height = Math.max(16, height);
+
+                // Fill white background in case PNG has transparency
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                // Try quality steps at current resolution
+                for (let q = quality; q >= 0.25; q -= 0.12) {
+                    const candidate = canvas.toDataURL('image/jpeg', q);
+                    if (candidate.length <= MAX_QR_CHARS) {
+                        bestDataUrl = candidate;
+                        break;
+                    }
+                }
+
+                if (bestDataUrl) break;
+                maxDim -= 12;
+            }
+
+            if (!bestDataUrl) {
+                // Ultimate fallback tiny icon
+                canvas.width = 24;
+                canvas.height = 24;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 24, 24);
+                ctx.drawImage(img, 0, 0, 24, 24);
+                bestDataUrl = canvas.toDataURL('image/jpeg', 0.3);
+            }
+
+            currentPhotoDataUrl = bestDataUrl;
+
+            // Update Photo UI Preview
+            document.getElementById('upload-prompt').classList.add('hidden');
+            document.getElementById('photo-preview-box').classList.remove('hidden');
+            document.getElementById('photo-thumb').src = bestDataUrl;
+            document.getElementById('photo-name').textContent = originalName;
+
+            const byteSize = (bestDataUrl.length / 1024).toFixed(2);
+            document.getElementById('photo-stats').textContent = `QR-Ready: ${byteSize} KB (${canvas.width}×${canvas.height}px)`;
+
+            renderQRCode(currentPhotoDataUrl, `Embedded Photo: ${originalName}`);
+            showToast('Photo converted to QR code in 1 sec!');
+        }
+
+        // Drag and Drop support for Option 2
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('border-brand-500', 'bg-slate-900');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('border-brand-500', 'bg-slate-900');
+            });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                processPhotoFile(files[0]);
+            }
+        });
+
+        // High-Resolution PNG Download with Clean White Margin
+        function downloadQRCode() {
+            const qrCanvas = qrContainer.querySelector('canvas');
+            const qrImg = qrContainer.querySelector('img');
+
+            if (!qrCanvas && !qrImg) {
+                showToast('Generate a QR code first!', true);
+                return;
+            }
+
+            // Create a padded export canvas so scanners read the quiet zone effortlessly
+            const exportCanvas = document.createElement('canvas');
+            const padding = 48;
+            const size = 600;
+            exportCanvas.width = size + padding * 2;
+            exportCanvas.height = size + padding * 2;
+
+            const ctx = exportCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+            const sourceElement = qrCanvas || qrImg;
+            ctx.drawImage(sourceElement, padding, padding, size, size);
+
+            const link = document.createElement('a');
+            const fileName = currentMode === 'url'
+                ? 'qr-url-1sec.png'
+                : `qr-${currentPhotoFilename}-1sec.png`;
+
+            link.download = fileName;
+            link.href = exportCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(`Downloaded ${fileName}`);
+        }
+
+        // Initialize immediately on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQRCode(currentUrlData, currentUrlData);
+        });
+    </script>
+</body>
+</html>
